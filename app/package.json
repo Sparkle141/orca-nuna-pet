@@ -11,7 +11,7 @@
     "setup": "node scripts/setup.js",
     "start": "node scripts/launch.js app",
     "test": "node --test test/*.test.js",
-    "dist": "electron-builder",
+    "dist": "electron-builder --publish never",
     "preview": "node scripts/launch.js m2-preview",
     "smoke": "node scripts/run-smoke.js",
     "idle": "node scripts/launch.js m2-idle"
@@ -24,6 +24,9 @@
   },
   "build": {
     "appId": "com.orca.nuna.pet",
+    "toolsets": {
+      "nsis": "1.2.1"
+    },
     "files": [
       "src/**",
       "out/vendor/parts-v3.png",
@@ -37,7 +40,15 @@
         {
           "target": "dmg",
           "arch": [
-            "arm64"
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
           ]
         }
       ],
@@ -45,7 +56,8 @@
         "LSUIElement": true
       },
       "identity": "-",
-      "hardenedRuntime": false
+      "hardenedRuntime": false,
+      "artifactName": "OrcaNuna-${version}-mac-${arch}.${ext}"
     },
     "win": {
       "target": [
@@ -54,8 +66,19 @@
           "arch": [
             "x64"
           ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
         }
-      ]
+      ],
+      "artifactName": "OrcaNuna-${version}-win-${arch}.${ext}",
+      "signExecutable": false
+    },
+    "nsis": {
+      "artifactName": "OrcaNuna-${version}-win-${arch}-setup.${ext}"
     }
   }
 }

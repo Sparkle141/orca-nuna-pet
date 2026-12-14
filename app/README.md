@@ -129,7 +129,7 @@ CPU is the change in summed CPU seconds across four Electron processes divided b
 
 The [screenshot](docs/m2.png) and [recording](docs/m2-states.mp4) use the actual pet window over a neutral backdrop. The demo supplies offline state events, simulated pointer positions, a Korean line and glasses toggles. Each state runs for three seconds in real time. All 630 source frames had transparent margins on every side.
 
-Windows, mixed-DPI display changes, physical tray clicks and installer builds remain unverified.
+Windows runtime behavior, mixed-DPI display changes and physical tray clicks remain unverified.
 
 ## Hidden daily smoke test
 
@@ -148,4 +148,11 @@ After setup, `node scripts/launch.js m1-preview --capture` exercises the report 
 
 ## Development packages
 
-Run `npm run dist` after setup on the target OS. Electron Builder targets macOS arm64 DMG and Windows x64 NSIS in `app/dist/`. The Mac build uses ad hoc signing for local testing, with hardened runtime disabled and no notarization. The packaged assets include only the Study A atlas and manifest, PixiJS and its license.
+After setup, run `npm run dist` in `app/` on the target OS. On macOS, use `npm run dist -- --mac --win` to build all six packages together. Electron Builder 26.18.0 places the following files in `app/dist/` with publishing disabled.
+
+| Platform | Packages |
+| --- | --- |
+| macOS arm64 and x64 | Separate DMG and ZIP for each architecture |
+| Windows x64 | NSIS installer and portable ZIP |
+
+The Mac builds use ad hoc signing with hardened runtime disabled and no notarization. Windows packages are unsigned. The pinned NSIS toolset includes a native Apple silicon compiler for cross-building the installer. See the [installation guide](../README.md#install) for first launch and settings locations.
