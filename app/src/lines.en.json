@@ -1,0 +1,43 @@
+{
+  "language": "en",
+  "launch": {
+    "anonymous": ["Morning! Sleep well?", "I'm here. Let's get started!", "Still awake? I'll keep you company."],
+    "named": ["Morning, {name}! Sleep well?", "Hi, {name}. Let's get started!", "Still awake, {name}? I'll keep you company."]
+  },
+  "wake": {
+    "anonymous": ["Good morning! Ready to pick up where we left off?", "Feeling rested? I'm back too.", "It's late. Let's wrap up soon."],
+    "named": ["Morning, {name}! Ready to get back to it?", "Feeling rested, {name}? I'm back too.", "It's late, {name}. Let's wrap up soon."]
+  },
+  "first": {
+    "anonymous": ["Morning! Let's make it a good day.", "Good to see you today!", "A late start today. Take it easy."],
+    "named": ["Morning, {name}! Let's make it a good day.", "Good to see you today, {name}!", "A late start today, {name}. Take it easy."]
+  },
+  "idle": {
+    "anonymous": "It's quiet here. Break time?",
+    "named": "It's quiet here, {name}. Break time?"
+  },
+  "working": {
+    "anonymous": "{bot} is working. I'll keep an eye on things.",
+    "named": "{name}, {bot} is working. I'll keep watch."
+  },
+  "needs-you": {
+    "anonymous": "{bot} needs your reply.",
+    "named": "{name}, {bot} needs your reply."
+  },
+  "waiting": {
+    "anonymous": "{bot} is waiting for now.",
+    "named": "{name}, {bot} is waiting for now."
+  },
+  "done": {
+    "anonymous": "{bot} just finished a task!",
+    "named": "{name}, {bot} just finished a task!"
+  },
+  "limit": {
+    "anonymous": "{bot} is stuck. Could you take a look?",
+    "named": "{name}, could you check on {bot}? It's stuck."
+  },
+  "night": {
+    "anonymous": "It's getting late. Time for some sleep.",
+    "named": "It's late, {name}. Time for some sleep."
+  }
+}

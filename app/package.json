@@ -1,0 +1,61 @@
+{
+  "name": "orca-nuna-pet",
+  "productName": "Orca Nuna",
+  "version": "0.1.0",
+  "description": "Orca Nuna animated desktop pet",
+  "author": "Orca Nuna",
+  "license": "MIT",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "start": "node scripts/launch.js app",
+    "test": "node --test test/*.test.js",
+    "dist": "electron-builder",
+    "preview": "node scripts/launch.js m2-preview",
+    "smoke": "node scripts/run-smoke.js",
+    "idle": "node scripts/launch.js m2-idle"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "pixi.js": "6.5.10",
+    "pngjs": "7.0.0"
+  },
+  "build": {
+    "appId": "com.orca.nuna.pet",
+    "files": [
+      "src/**",
+      "out/vendor/parts-v3.png",
+      "out/vendor/parts-v3.json",
+      "out/vendor/pixi.min.js",
+      "out/vendor/pixi.js-LICENSE.txt"
+    ],
+    "mac": {
+      "category": "public.app-category.entertainment",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "extendInfo": {
+        "LSUIElement": true
+      },
+      "identity": "-",
+      "hardenedRuntime": false
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
+  }
+}

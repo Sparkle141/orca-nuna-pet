@@ -1,0 +1,6 @@
+node_modules/
+dist/
+out/
+third_party/
+*.log
+.DS_Store

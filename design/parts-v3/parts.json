@@ -1,0 +1,2703 @@
+{
+  "version": 3,
+  "canvas": {
+    "width": 720,
+    "height": 1160,
+    "origin": "top-left",
+    "unit": "px",
+    "x": "right",
+    "y": "down"
+  },
+  "sides": "Anatomical. R appears on the image left.",
+  "draw": "Draw at (0,0) in ascending z. Absolute pivots use canvas pixels. Start from defaults for idle. For another pose use poses[name].replace and hide to omit base IDs. Apply its switches and set pose to name. Each transforms entry is a final canvas matrix [a,b,c,d,e,f] for its listed IDs, without inheritance.",
+  "defaults": {
+    "eye_R": "open",
+    "eye_L": "open",
+    "mouth": "closed",
+    "glasses": "off",
+    "pose": "idle"
+  },
+  "toggles": {
+    "eye_R": [
+      "open",
+      "happy",
+      "blink"
+    ],
+    "eye_L": [
+      "open",
+      "happy",
+      "blink"
+    ],
+    "mouth": [
+      "closed",
+      "A",
+      "I",
+      "U",
+      "E",
+      "O",
+      "pout",
+      "worry"
+    ],
+    "glasses": [
+      "on",
+      "off"
+    ],
+    "pose": [
+      "idle",
+      "working",
+      "needs-you",
+      "waiting",
+      "done",
+      "limit",
+      "night"
+    ]
+  },
+  "parts": [
+    {
+      "id": "ponytail",
+      "z": 0,
+      "pivot": [
+        360,
+        75
+      ],
+      "parent": "hair_back",
+      "file": "ponytail.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "skirt_inner",
+      "z": 2,
+      "pivot": [
+        411,
+        778
+      ],
+      "parent": "skirt",
+      "file": "skirt_inner.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "leg_L",
+      "z": 3,
+      "pivot": [
+        377,
+        826
+      ],
+      "parent": "skirt",
+      "file": "leg_L.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "leg_R",
+      "z": 4,
+      "pivot": [
+        334,
+        821
+      ],
+      "parent": "skirt",
+      "file": "leg_R.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "shoe_L",
+      "z": 6,
+      "pivot": [
+        369,
+        1052
+      ],
+      "parent": "leg_L",
+      "file": "shoe_L.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "shoe_R",
+      "z": 7,
+      "pivot": [
+        333,
+        1065
+      ],
+      "parent": "leg_R",
+      "file": "shoe_R.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "skirt",
+      "z": 10,
+      "pivot": [
+        366,
+        447
+      ],
+      "parent": "hoodie",
+      "file": "skirt.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "hood_back",
+      "z": 15,
+      "pivot": [
+        358,
+        265
+      ],
+      "parent": "hoodie",
+      "file": "hood_back.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "neck",
+      "z": 16,
+      "pivot": [
+        360,
+        262
+      ],
+      "parent": "hoodie",
+      "file": "neck.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "arm_upper_R",
+      "z": 25,
+      "pivot": [
+        263,
+        326
+      ],
+      "parent": "hoodie",
+      "file": "arm_upper_R.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "arm_upper_L",
+      "z": 26,
+      "pivot": [
+        451,
+        322
+      ],
+      "parent": "hoodie",
+      "file": "arm_upper_L.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "arm_upper_R_working",
+      "z": 27,
+      "pivot": [
+        265,
+        322
+      ],
+      "parent": "hoodie",
+      "file": "arm_upper_R_working.png",
+      "toggle": "pose",
+      "state": "working",
+      "visible": false
+    },
+    {
+      "id": "arm_upper_L_working",
+      "z": 28,
+      "pivot": [
+        451,
+        322
+      ],
+      "parent": "hoodie",
+      "file": "arm_upper_L_working.png",
+      "toggle": "pose",
+      "state": "working",
+      "visible": false
+    },
+    {
+      "id": "arm_upper_L_needs-you",
+      "z": 29,
+      "pivot": [
+        457,
+        324
+      ],
+      "parent": "hoodie",
+      "file": "arm_upper_L_needs-you.png",
+      "toggle": "pose",
+      "state": "needs-you",
+      "visible": false
+    },
+    {
+      "id": "arm_upper_R_waiting",
+      "z": 30,
+      "pivot": [
+        262,
+        320
+      ],
+      "parent": "hoodie",
+      "file": "arm_upper_R_waiting.png",
+      "toggle": "pose",
+      "state": "waiting",
+      "visible": false
+    },
+    {
+      "id": "arm_upper_L_waiting",
+      "z": 31,
+      "pivot": [
+        466,
+        320
+      ],
+      "parent": "hoodie",
+      "file": "arm_upper_L_waiting.png",
+      "toggle": "pose",
+      "state": "waiting",
+      "visible": false
+    },
+    {
+      "id": "arm_upper_L_done",
+      "z": 32,
+      "pivot": [
+        457,
+        325
+      ],
+      "parent": "hoodie",
+      "file": "arm_upper_L_done.png",
+      "toggle": "pose",
+      "state": "done",
+      "visible": false
+    },
+    {
+      "id": "arm_upper_R_limit",
+      "z": 34,
+      "pivot": [
+        263,
+        326
+      ],
+      "parent": "hoodie",
+      "file": "arm_upper_R_limit.png",
+      "toggle": "pose",
+      "state": "limit",
+      "visible": false
+    },
+    {
+      "id": "arm_upper_L_limit",
+      "z": 35,
+      "pivot": [
+        451,
+        322
+      ],
+      "parent": "hoodie",
+      "file": "arm_upper_L_limit.png",
+      "toggle": "pose",
+      "state": "limit",
+      "visible": false
+    },
+    {
+      "id": "arm_upper_R_night",
+      "z": 36,
+      "pivot": [
+        263,
+        326
+      ],
+      "parent": "hoodie",
+      "file": "arm_upper_R_night.png",
+      "toggle": "pose",
+      "state": "night",
+      "visible": false
+    },
+    {
+      "id": "arm_upper_L_night",
+      "z": 37,
+      "pivot": [
+        451,
+        322
+      ],
+      "parent": "hoodie",
+      "file": "arm_upper_L_night.png",
+      "toggle": "pose",
+      "state": "night",
+      "visible": false
+    },
+    {
+      "id": "hoodie",
+      "z": 40,
+      "pivot": [
+        366,
+        446
+      ],
+      "parent": null,
+      "file": "hoodie.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "hem_R",
+      "z": 42,
+      "pivot": [
+        293,
+        500
+      ],
+      "parent": "hoodie",
+      "file": "hem_R.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "hem_L",
+      "z": 43,
+      "pivot": [
+        436,
+        499
+      ],
+      "parent": "hoodie",
+      "file": "hem_L.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "hood",
+      "z": 44,
+      "pivot": [
+        359,
+        265
+      ],
+      "parent": "hoodie",
+      "file": "hood.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "lanyard",
+      "z": 45,
+      "pivot": [
+        361,
+        263
+      ],
+      "parent": "hoodie",
+      "file": "lanyard.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "card",
+      "z": 46,
+      "pivot": [
+        370,
+        383
+      ],
+      "parent": "lanyard",
+      "file": "card.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "thumb_R",
+      "z": 47,
+      "pivot": [
+        238,
+        631
+      ],
+      "parent": "hand_R",
+      "file": "thumb_R.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "thumb_R_limit",
+      "z": 48,
+      "pivot": [
+        238,
+        631
+      ],
+      "parent": "hand_R_limit",
+      "file": "thumb_R_limit.png",
+      "toggle": "pose",
+      "state": "limit",
+      "visible": false
+    },
+    {
+      "id": "tablet",
+      "z": 49,
+      "pivot": [
+        256,
+        640
+      ],
+      "parent": "hand_R",
+      "file": "tablet.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "arm_lower_R",
+      "z": 52,
+      "pivot": [
+        257,
+        430
+      ],
+      "parent": "arm_upper_R",
+      "file": "arm_lower_R.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "arm_lower_L",
+      "z": 53,
+      "pivot": [
+        457,
+        428
+      ],
+      "parent": "arm_upper_L",
+      "file": "arm_lower_L.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "arm_lower_R_working",
+      "z": 56,
+      "pivot": [
+        254,
+        436
+      ],
+      "parent": "arm_upper_R_working",
+      "file": "arm_lower_R_working.png",
+      "toggle": "pose",
+      "state": "working",
+      "visible": false
+    },
+    {
+      "id": "arm_lower_L_working",
+      "z": 57,
+      "pivot": [
+        457,
+        428
+      ],
+      "parent": "arm_upper_L_working",
+      "file": "arm_lower_L_working.png",
+      "toggle": "pose",
+      "state": "working",
+      "visible": false
+    },
+    {
+      "id": "arm_lower_R_waiting",
+      "z": 58,
+      "pivot": [
+        235,
+        434
+      ],
+      "parent": "arm_upper_R_waiting",
+      "file": "arm_lower_R_waiting.png",
+      "toggle": "pose",
+      "state": "waiting",
+      "visible": false
+    },
+    {
+      "id": "arm_lower_L_waiting",
+      "z": 59,
+      "pivot": [
+        484,
+        434
+      ],
+      "parent": "arm_upper_L_waiting",
+      "file": "arm_lower_L_waiting.png",
+      "toggle": "pose",
+      "state": "waiting",
+      "visible": false
+    },
+    {
+      "id": "arm_lower_L_needs-you",
+      "z": 60,
+      "pivot": [
+        473,
+        433
+      ],
+      "parent": "arm_upper_L_needs-you",
+      "file": "arm_lower_L_needs-you.png",
+      "toggle": "pose",
+      "state": "needs-you",
+      "visible": false
+    },
+    {
+      "id": "arm_lower_L_done",
+      "z": 63,
+      "pivot": [
+        473,
+        433
+      ],
+      "parent": "arm_upper_L_done",
+      "file": "arm_lower_L_done.png",
+      "toggle": "pose",
+      "state": "done",
+      "visible": false
+    },
+    {
+      "id": "arm_lower_R_limit",
+      "z": 66,
+      "pivot": [
+        257,
+        430
+      ],
+      "parent": "arm_upper_R_limit",
+      "file": "arm_lower_R_limit.png",
+      "toggle": "pose",
+      "state": "limit",
+      "visible": false
+    },
+    {
+      "id": "arm_lower_L_limit",
+      "z": 67,
+      "pivot": [
+        457,
+        428
+      ],
+      "parent": "arm_upper_L_limit",
+      "file": "arm_lower_L_limit.png",
+      "toggle": "pose",
+      "state": "limit",
+      "visible": false
+    },
+    {
+      "id": "arm_lower_R_night",
+      "z": 68,
+      "pivot": [
+        257,
+        430
+      ],
+      "parent": "arm_upper_R_night",
+      "file": "arm_lower_R_night.png",
+      "toggle": "pose",
+      "state": "night",
+      "visible": false
+    },
+    {
+      "id": "arm_lower_L_night",
+      "z": 69,
+      "pivot": [
+        457,
+        428
+      ],
+      "parent": "arm_upper_L_night",
+      "file": "arm_lower_L_night.png",
+      "toggle": "pose",
+      "state": "night",
+      "visible": false
+    },
+    {
+      "id": "thumb_R_working",
+      "z": 86,
+      "pivot": [
+        153,
+        384
+      ],
+      "parent": "hand_R_working",
+      "file": "thumb_R_working.png",
+      "toggle": "pose",
+      "state": "working",
+      "visible": false
+    },
+    {
+      "id": "thumb_R_waiting",
+      "z": 87,
+      "pivot": [
+        307,
+        426
+      ],
+      "parent": "hand_R_waiting",
+      "file": "thumb_R_waiting.png",
+      "toggle": "pose",
+      "state": "waiting",
+      "visible": false
+    },
+    {
+      "id": "tablet_working",
+      "z": 93,
+      "pivot": [
+        152,
+        396
+      ],
+      "parent": "hand_R",
+      "file": "tablet_working.png",
+      "toggle": "pose",
+      "state": "working",
+      "visible": false
+    },
+    {
+      "id": "tablet_waiting",
+      "z": 94,
+      "pivot": [
+        325,
+        421
+      ],
+      "parent": "hand_R",
+      "file": "tablet_waiting.png",
+      "toggle": "pose",
+      "state": "waiting",
+      "visible": false
+    },
+    {
+      "id": "hand_R",
+      "z": 109,
+      "pivot": [
+        230,
+        600
+      ],
+      "parent": "arm_lower_R",
+      "file": "hand_R.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "hand_L",
+      "z": 110,
+      "pivot": [
+        477,
+        603
+      ],
+      "parent": "arm_lower_L",
+      "file": "hand_L.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "hand_R_working",
+      "z": 111,
+      "pivot": [
+        178,
+        422
+      ],
+      "parent": "arm_lower_R_working",
+      "file": "hand_R_working.png",
+      "toggle": "pose",
+      "state": "working",
+      "visible": false
+    },
+    {
+      "id": "hand_L_working",
+      "z": 112,
+      "pivot": [
+        477,
+        603
+      ],
+      "parent": "arm_lower_L_working",
+      "file": "hand_L_working.png",
+      "toggle": "pose",
+      "state": "working",
+      "visible": false
+    },
+    {
+      "id": "hand_L_needs-you",
+      "z": 113,
+      "pivot": [
+        537,
+        354
+      ],
+      "parent": "arm_lower_L_needs-you",
+      "file": "hand_L_needs-you.png",
+      "toggle": "pose",
+      "state": "needs-you",
+      "visible": false
+    },
+    {
+      "id": "hand_L_done",
+      "z": 116,
+      "pivot": [
+        545,
+        331
+      ],
+      "parent": "arm_lower_L_done",
+      "file": "hand_L_done.png",
+      "toggle": "pose",
+      "state": "done",
+      "visible": false
+    },
+    {
+      "id": "hand_R_waiting",
+      "z": 117,
+      "pivot": [
+        299,
+        438
+      ],
+      "parent": "arm_lower_R_waiting",
+      "file": "hand_R_waiting.png",
+      "toggle": "pose",
+      "state": "waiting",
+      "visible": false
+    },
+    {
+      "id": "hand_L_waiting",
+      "z": 118,
+      "pivot": [
+        435,
+        438
+      ],
+      "parent": "arm_lower_L_waiting",
+      "file": "hand_L_waiting.png",
+      "toggle": "pose",
+      "state": "waiting",
+      "visible": false
+    },
+    {
+      "id": "hand_R_limit",
+      "z": 119,
+      "pivot": [
+        230,
+        600
+      ],
+      "parent": "arm_lower_R_limit",
+      "file": "hand_R_limit.png",
+      "toggle": "pose",
+      "state": "limit",
+      "visible": false
+    },
+    {
+      "id": "hand_L_limit",
+      "z": 120,
+      "pivot": [
+        477,
+        603
+      ],
+      "parent": "arm_lower_L_limit",
+      "file": "hand_L_limit.png",
+      "toggle": "pose",
+      "state": "limit",
+      "visible": false
+    },
+    {
+      "id": "hand_R_night",
+      "z": 121,
+      "pivot": [
+        230,
+        600
+      ],
+      "parent": "arm_lower_R_night",
+      "file": "hand_R_night.png",
+      "toggle": "pose",
+      "state": "night",
+      "visible": false
+    },
+    {
+      "id": "hand_L_night",
+      "z": 122,
+      "pivot": [
+        477,
+        603
+      ],
+      "parent": "arm_lower_L_night",
+      "file": "hand_L_night.png",
+      "toggle": "pose",
+      "state": "night",
+      "visible": false
+    },
+    {
+      "id": "hair_back",
+      "z": 130,
+      "pivot": [
+        360,
+        190
+      ],
+      "parent": "face",
+      "file": "hair_back.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "ear_R",
+      "z": 132,
+      "pivot": [
+        306,
+        191
+      ],
+      "parent": "face",
+      "file": "ear_R.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "ear_L",
+      "z": 133,
+      "pivot": [
+        405,
+        187
+      ],
+      "parent": "face",
+      "file": "ear_L.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "face",
+      "z": 135,
+      "pivot": [
+        361,
+        232
+      ],
+      "parent": "neck",
+      "file": "face.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "cheeks",
+      "z": 136,
+      "pivot": [
+        361,
+        196
+      ],
+      "parent": "face",
+      "file": "cheeks.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "white_R",
+      "z": 140,
+      "pivot": [
+        333,
+        184
+      ],
+      "parent": "face",
+      "file": "white_R.png",
+      "toggle": "eye_R",
+      "state": "open",
+      "visible": true
+    },
+    {
+      "id": "iris_R",
+      "z": 141,
+      "pivot": [
+        333,
+        184
+      ],
+      "parent": "face",
+      "file": "iris_R.png",
+      "toggle": "eye_R",
+      "state": "open",
+      "visible": true
+    },
+    {
+      "id": "light1_R",
+      "z": 142,
+      "pivot": [
+        329,
+        181
+      ],
+      "parent": "iris_R",
+      "file": "light1_R.png",
+      "toggle": "eye_R",
+      "state": "open",
+      "visible": true
+    },
+    {
+      "id": "light2_R",
+      "z": 143,
+      "pivot": [
+        333,
+        181
+      ],
+      "parent": "iris_R",
+      "file": "light2_R.png",
+      "toggle": "eye_R",
+      "state": "open",
+      "visible": true
+    },
+    {
+      "id": "lower_lash_R",
+      "z": 144,
+      "pivot": [
+        333,
+        192
+      ],
+      "parent": "face",
+      "file": "lower_lash_R.png",
+      "toggle": "eye_R",
+      "state": "open",
+      "visible": true
+    },
+    {
+      "id": "upper_lash_R",
+      "z": 145,
+      "pivot": [
+        333,
+        179
+      ],
+      "parent": "face",
+      "file": "upper_lash_R.png",
+      "toggle": "eye_R",
+      "state": "open",
+      "visible": true
+    },
+    {
+      "id": "lid_R",
+      "z": 146,
+      "pivot": [
+        333,
+        173
+      ],
+      "parent": "face",
+      "file": "lid_R.png",
+      "toggle": "eye_R",
+      "state": "open",
+      "visible": true
+    },
+    {
+      "id": "closed_happy_R",
+      "z": 147,
+      "pivot": [
+        333,
+        187
+      ],
+      "parent": "face",
+      "file": "closed_happy_R.png",
+      "toggle": "eye_R",
+      "state": "happy",
+      "visible": false
+    },
+    {
+      "id": "blink_R",
+      "z": 148,
+      "pivot": [
+        333,
+        186
+      ],
+      "parent": "face",
+      "file": "blink_R.png",
+      "toggle": "eye_R",
+      "state": "blink",
+      "visible": false
+    },
+    {
+      "id": "brow_R",
+      "z": 149,
+      "pivot": [
+        333,
+        161
+      ],
+      "parent": "face",
+      "file": "brow_R.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "white_L",
+      "z": 152,
+      "pivot": [
+        382,
+        178
+      ],
+      "parent": "face",
+      "file": "white_L.png",
+      "toggle": "eye_L",
+      "state": "open",
+      "visible": true
+    },
+    {
+      "id": "iris_L",
+      "z": 153,
+      "pivot": [
+        382,
+        178
+      ],
+      "parent": "face",
+      "file": "iris_L.png",
+      "toggle": "eye_L",
+      "state": "open",
+      "visible": true
+    },
+    {
+      "id": "light1_L",
+      "z": 154,
+      "pivot": [
+        379,
+        175
+      ],
+      "parent": "iris_L",
+      "file": "light1_L.png",
+      "toggle": "eye_L",
+      "state": "open",
+      "visible": true
+    },
+    {
+      "id": "light2_L",
+      "z": 155,
+      "pivot": [
+        383,
+        175
+      ],
+      "parent": "iris_L",
+      "file": "light2_L.png",
+      "toggle": "eye_L",
+      "state": "open",
+      "visible": true
+    },
+    {
+      "id": "lower_lash_L",
+      "z": 156,
+      "pivot": [
+        382,
+        186
+      ],
+      "parent": "face",
+      "file": "lower_lash_L.png",
+      "toggle": "eye_L",
+      "state": "open",
+      "visible": true
+    },
+    {
+      "id": "upper_lash_L",
+      "z": 157,
+      "pivot": [
+        382,
+        173
+      ],
+      "parent": "face",
+      "file": "upper_lash_L.png",
+      "toggle": "eye_L",
+      "state": "open",
+      "visible": true
+    },
+    {
+      "id": "lid_L",
+      "z": 158,
+      "pivot": [
+        382,
+        167
+      ],
+      "parent": "face",
+      "file": "lid_L.png",
+      "toggle": "eye_L",
+      "state": "open",
+      "visible": true
+    },
+    {
+      "id": "closed_happy_L",
+      "z": 159,
+      "pivot": [
+        382,
+        181
+      ],
+      "parent": "face",
+      "file": "closed_happy_L.png",
+      "toggle": "eye_L",
+      "state": "happy",
+      "visible": false
+    },
+    {
+      "id": "blink_L",
+      "z": 160,
+      "pivot": [
+        382,
+        180
+      ],
+      "parent": "face",
+      "file": "blink_L.png",
+      "toggle": "eye_L",
+      "state": "blink",
+      "visible": false
+    },
+    {
+      "id": "brow_L",
+      "z": 161,
+      "pivot": [
+        382,
+        155
+      ],
+      "parent": "face",
+      "file": "brow_L.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "mouth_closed",
+      "z": 165,
+      "pivot": [
+        361,
+        216
+      ],
+      "parent": "face",
+      "file": "mouth_closed.png",
+      "toggle": "mouth",
+      "state": "closed",
+      "visible": true
+    },
+    {
+      "id": "mouth_A",
+      "z": 166,
+      "pivot": [
+        361,
+        216
+      ],
+      "parent": "face",
+      "file": "mouth_A.png",
+      "toggle": "mouth",
+      "state": "A",
+      "visible": false
+    },
+    {
+      "id": "mouth_I",
+      "z": 167,
+      "pivot": [
+        361,
+        216
+      ],
+      "parent": "face",
+      "file": "mouth_I.png",
+      "toggle": "mouth",
+      "state": "I",
+      "visible": false
+    },
+    {
+      "id": "mouth_U",
+      "z": 168,
+      "pivot": [
+        361,
+        216
+      ],
+      "parent": "face",
+      "file": "mouth_U.png",
+      "toggle": "mouth",
+      "state": "U",
+      "visible": false
+    },
+    {
+      "id": "mouth_E",
+      "z": 169,
+      "pivot": [
+        361,
+        216
+      ],
+      "parent": "face",
+      "file": "mouth_E.png",
+      "toggle": "mouth",
+      "state": "E",
+      "visible": false
+    },
+    {
+      "id": "mouth_O",
+      "z": 170,
+      "pivot": [
+        361,
+        216
+      ],
+      "parent": "face",
+      "file": "mouth_O.png",
+      "toggle": "mouth",
+      "state": "O",
+      "visible": false
+    },
+    {
+      "id": "mouth_worry",
+      "z": 171,
+      "pivot": [
+        361,
+        216
+      ],
+      "parent": "face",
+      "file": "mouth_worry.png",
+      "toggle": "mouth",
+      "state": "worry",
+      "visible": false
+    },
+    {
+      "id": "mouth_pout",
+      "z": 172,
+      "pivot": [
+        361,
+        216
+      ],
+      "parent": "face",
+      "file": "mouth_pout.png",
+      "toggle": "mouth",
+      "state": "pout",
+      "visible": false
+    },
+    {
+      "id": "side_hair_R",
+      "z": 175,
+      "pivot": [
+        305,
+        184
+      ],
+      "parent": "face",
+      "file": "side_hair_R.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "side_hair_L",
+      "z": 176,
+      "pivot": [
+        411,
+        178
+      ],
+      "parent": "face",
+      "file": "side_hair_L.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "glasses",
+      "z": 180,
+      "pivot": [
+        358,
+        185
+      ],
+      "parent": "face",
+      "file": "glasses.png",
+      "toggle": "glasses",
+      "state": "on",
+      "visible": false
+    },
+    {
+      "id": "bangs",
+      "z": 182,
+      "pivot": [
+        355,
+        108
+      ],
+      "parent": "face",
+      "file": "bangs.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    },
+    {
+      "id": "fin",
+      "z": 183,
+      "pivot": [
+        401,
+        157
+      ],
+      "parent": "bangs",
+      "file": "fin.png",
+      "toggle": null,
+      "state": null,
+      "visible": true
+    }
+  ],
+  "poses": {
+    "idle": {
+      "replace": {},
+      "hide": [],
+      "transforms": {},
+      "switches": {
+        "eye_L": "open",
+        "eye_R": "open",
+        "mouth": "closed"
+      }
+    },
+    "working": {
+      "replace": {
+        "arm_upper_R": "arm_upper_R_working",
+        "arm_upper_L": "arm_upper_L_working",
+        "arm_lower_R": "arm_lower_R_working",
+        "arm_lower_L": "arm_lower_L_working",
+        "thumb_R": "thumb_R_working",
+        "tablet": "tablet_working",
+        "hand_R": "hand_R_working",
+        "hand_L": "hand_L_working"
+      },
+      "hide": [],
+      "transforms": {
+        "set0": {
+          "matrix": [
+            0.970296,
+            -0.241922,
+            0.241922,
+            0.970296,
+            -56.521463,
+            102.498525
+          ],
+          "ids": [
+            "ponytail",
+            "hair_back",
+            "ear_R",
+            "ear_L",
+            "face",
+            "cheeks",
+            "closed_happy_R",
+            "blink_R",
+            "closed_happy_L",
+            "blink_L",
+            "mouth_closed",
+            "mouth_A",
+            "mouth_I",
+            "mouth_U",
+            "mouth_E",
+            "mouth_O",
+            "mouth_worry",
+            "mouth_pout",
+            "side_hair_R",
+            "side_hair_L",
+            "glasses",
+            "bangs",
+            "fin"
+          ]
+        },
+        "set1": {
+          "matrix": [
+            0.999391,
+            -0.034899,
+            0.034899,
+            0.999391,
+            -15.484253,
+            12.907746
+          ],
+          "ids": [
+            "hood_back",
+            "neck",
+            "arm_upper_R_working",
+            "arm_upper_L_working",
+            "hoodie",
+            "hem_R",
+            "hem_L",
+            "hood",
+            "lanyard",
+            "card",
+            "arm_lower_R_working",
+            "arm_lower_L_working",
+            "thumb_R_working",
+            "tablet_working",
+            "hand_R_working",
+            "hand_L_working"
+          ]
+        },
+        "set2": {
+          "matrix": [
+            0.970296,
+            -0.241922,
+            0.183861,
+            0.737425,
+            -45.547886,
+            146.511139
+          ],
+          "ids": [
+            "white_R",
+            "lower_lash_R",
+            "upper_lash_R",
+            "lid_R"
+          ]
+        },
+        "set3": {
+          "matrix": [
+            0.970296,
+            -0.241922,
+            0.183861,
+            0.737425,
+            -48.489369,
+            149.594332
+          ],
+          "ids": [
+            "iris_R",
+            "light1_R",
+            "light2_R"
+          ]
+        },
+        "set4": {
+          "matrix": [
+            0.987688,
+            -0.156434,
+            0.156434,
+            0.987688,
+            -48.065883,
+            73.171591
+          ],
+          "ids": [
+            "brow_R"
+          ]
+        },
+        "set5": {
+          "matrix": [
+            0.970296,
+            -0.241922,
+            0.183861,
+            0.737425,
+            -45.896253,
+            145.113913
+          ],
+          "ids": [
+            "white_L",
+            "lower_lash_L",
+            "upper_lash_L",
+            "lid_L"
+          ]
+        },
+        "set6": {
+          "matrix": [
+            0.970296,
+            -0.241922,
+            0.183861,
+            0.737425,
+            -48.837736,
+            148.197106
+          ],
+          "ids": [
+            "iris_L",
+            "light1_L",
+            "light2_L"
+          ]
+        },
+        "set7": {
+          "matrix": [
+            0.945519,
+            -0.325568,
+            0.325568,
+            0.945519,
+            -59.537918,
+            140.232445
+          ],
+          "ids": [
+            "brow_L"
+          ]
+        }
+      },
+      "switches": {
+        "eye_L": "open",
+        "eye_R": "open",
+        "mouth": "closed"
+      }
+    },
+    "needs-you": {
+      "replace": {
+        "arm_upper_L": "arm_upper_L_needs-you",
+        "arm_lower_L": "arm_lower_L_needs-you",
+        "hand_L": "hand_L_needs-you"
+      },
+      "hide": [],
+      "transforms": {
+        "set0": {
+          "matrix": [
+            0.992546,
+            0.121869,
+            -0.121869,
+            0.992546,
+            35.682187,
+            -43.239487
+          ],
+          "ids": [
+            "ponytail",
+            "hair_back",
+            "ear_R",
+            "ear_L",
+            "face",
+            "cheeks",
+            "white_R",
+            "iris_R",
+            "light1_R",
+            "light2_R",
+            "lower_lash_R",
+            "upper_lash_R",
+            "lid_R",
+            "closed_happy_R",
+            "blink_R",
+            "brow_R",
+            "white_L",
+            "iris_L",
+            "light1_L",
+            "light2_L",
+            "lower_lash_L",
+            "upper_lash_L",
+            "lid_L",
+            "closed_happy_L",
+            "blink_L",
+            "brow_L",
+            "mouth_closed",
+            "mouth_A",
+            "mouth_I",
+            "mouth_U",
+            "mouth_E",
+            "mouth_O",
+            "mouth_worry",
+            "mouth_pout",
+            "side_hair_R",
+            "side_hair_L",
+            "glasses",
+            "bangs",
+            "fin"
+          ]
+        },
+        "set1": {
+          "matrix": [
+            0.999848,
+            0.017452,
+            -0.017452,
+            0.999848,
+            7.908717,
+            -6.249234
+          ],
+          "ids": [
+            "hood_back",
+            "neck",
+            "arm_upper_R",
+            "arm_upper_L_needs-you",
+            "hoodie",
+            "hem_R",
+            "hem_L",
+            "hood",
+            "lanyard",
+            "card",
+            "thumb_R",
+            "tablet",
+            "arm_lower_R",
+            "arm_lower_L_needs-you",
+            "hand_R",
+            "hand_L_needs-you"
+          ]
+        }
+      },
+      "switches": {
+        "eye_L": "open",
+        "eye_R": "open",
+        "mouth": "closed"
+      }
+    },
+    "waiting": {
+      "replace": {
+        "arm_upper_R": "arm_upper_R_waiting",
+        "arm_upper_L": "arm_upper_L_waiting",
+        "arm_lower_R": "arm_lower_R_waiting",
+        "arm_lower_L": "arm_lower_L_waiting",
+        "thumb_R": "thumb_R_waiting",
+        "tablet": "tablet_waiting",
+        "hand_R": "hand_R_waiting",
+        "hand_L": "hand_L_waiting"
+      },
+      "hide": [],
+      "transforms": {
+        "set0": {
+          "matrix": [
+            0.981627,
+            0.190809,
+            -0.190809,
+            0.981627,
+            63.014031,
+            -61.341906
+          ],
+          "ids": [
+            "ponytail",
+            "hair_back",
+            "ear_R",
+            "ear_L",
+            "face",
+            "cheeks",
+            "white_R",
+            "iris_R",
+            "light1_R",
+            "light2_R",
+            "lower_lash_R",
+            "upper_lash_R",
+            "lid_R",
+            "closed_happy_R",
+            "blink_R",
+            "brow_R",
+            "white_L",
+            "iris_L",
+            "light1_L",
+            "light2_L",
+            "lower_lash_L",
+            "upper_lash_L",
+            "lid_L",
+            "closed_happy_L",
+            "blink_L",
+            "brow_L",
+            "mouth_closed",
+            "mouth_A",
+            "mouth_I",
+            "mouth_U",
+            "mouth_E",
+            "mouth_O",
+            "mouth_worry",
+            "mouth_pout",
+            "side_hair_R",
+            "side_hair_L",
+            "glasses",
+            "bangs",
+            "fin"
+          ]
+        },
+        "set1": {
+          "matrix": [
+            0.99863,
+            0.052336,
+            -0.052336,
+            0.99863,
+            24.047289,
+            -18.328907
+          ],
+          "ids": [
+            "hood_back",
+            "neck",
+            "arm_upper_R_waiting",
+            "arm_upper_L_waiting",
+            "hoodie",
+            "hem_R",
+            "hem_L",
+            "hood",
+            "lanyard",
+            "card",
+            "arm_lower_R_waiting",
+            "arm_lower_L_waiting",
+            "thumb_R_waiting",
+            "tablet_waiting",
+            "hand_R_waiting",
+            "hand_L_waiting"
+          ]
+        }
+      },
+      "switches": {
+        "eye_L": "open",
+        "eye_R": "open",
+        "mouth": "closed"
+      }
+    },
+    "done": {
+      "replace": {
+        "arm_upper_L": "arm_upper_L_done",
+        "arm_lower_L": "arm_lower_L_done",
+        "hand_L": "hand_L_done"
+      },
+      "hide": [],
+      "transforms": {
+        "set0": {
+          "matrix": [
+            0.97437,
+            -0.224951,
+            0.224951,
+            0.97437,
+            -69.880697,
+            84.911923
+          ],
+          "ids": [
+            "ponytail",
+            "hair_back",
+            "ear_R",
+            "ear_L",
+            "face",
+            "cheeks",
+            "white_R",
+            "iris_R",
+            "light1_R",
+            "light2_R",
+            "lower_lash_R",
+            "upper_lash_R",
+            "lid_R",
+            "closed_happy_R",
+            "blink_R",
+            "white_L",
+            "iris_L",
+            "light1_L",
+            "light2_L",
+            "lower_lash_L",
+            "upper_lash_L",
+            "lid_L",
+            "closed_happy_L",
+            "blink_L",
+            "mouth_closed",
+            "mouth_A",
+            "mouth_I",
+            "mouth_U",
+            "mouth_E",
+            "mouth_O",
+            "mouth_worry",
+            "mouth_pout",
+            "side_hair_R",
+            "side_hair_L",
+            "glasses",
+            "bangs",
+            "fin"
+          ]
+        },
+        "set1": {
+          "matrix": [
+            0.992546,
+            -0.121869,
+            0.121869,
+            0.992546,
+            -52.142911,
+            47.470934
+          ],
+          "ids": [
+            "hood_back",
+            "neck",
+            "arm_upper_R",
+            "arm_upper_L_done",
+            "hoodie",
+            "hem_R",
+            "hem_L",
+            "hood",
+            "lanyard",
+            "card",
+            "thumb_R",
+            "tablet",
+            "arm_lower_R",
+            "arm_lower_L_done",
+            "hand_R",
+            "hand_L_done"
+          ]
+        },
+        "set2": {
+          "matrix": [
+            0.996195,
+            -0.087156,
+            0.087156,
+            0.996195,
+            -54.963254,
+            35.512318
+          ],
+          "ids": [
+            "brow_R"
+          ]
+        },
+        "set3": {
+          "matrix": [
+            0.93358,
+            -0.358368,
+            0.358368,
+            0.93358,
+            -74.978674,
+            142.199571
+          ],
+          "ids": [
+            "brow_L"
+          ]
+        }
+      },
+      "switches": {
+        "eye_L": "happy",
+        "eye_R": "happy",
+        "mouth": "closed"
+      }
+    },
+    "limit": {
+      "replace": {
+        "arm_upper_R": "arm_upper_R_limit",
+        "arm_lower_R": "arm_lower_R_limit",
+        "hand_R": "hand_R_limit",
+        "arm_upper_L": "arm_upper_L_limit",
+        "arm_lower_L": "arm_lower_L_limit",
+        "hand_L": "hand_L_limit",
+        "thumb_R": "thumb_R_limit"
+      },
+      "hide": [],
+      "transforms": {
+        "set0": {
+          "matrix": [
+            0.929392,
+            -0.356624,
+            0.366366,
+            0.860073,
+            -83.360566,
+            191.079317
+          ],
+          "ids": [
+            "ponytail",
+            "hair_back",
+            "ear_R",
+            "ear_L",
+            "face",
+            "cheeks",
+            "closed_happy_R",
+            "blink_R",
+            "closed_happy_L",
+            "blink_L",
+            "mouth_closed",
+            "mouth_A",
+            "mouth_I",
+            "mouth_U",
+            "mouth_E",
+            "mouth_O",
+            "mouth_worry",
+            "mouth_pout",
+            "side_hair_R",
+            "side_hair_L",
+            "glasses",
+            "bangs",
+            "fin"
+          ]
+        },
+        "set1": {
+          "matrix": [
+            0.992546,
+            -0.121869,
+            0.113338,
+            0.923068,
+            -48.304027,
+            78.736138
+          ],
+          "ids": [
+            "hood_back",
+            "neck",
+            "hoodie",
+            "hem_R",
+            "hem_L",
+            "hood",
+            "lanyard",
+            "card"
+          ]
+        },
+        "set2": {
+          "matrix": [
+            0.997562,
+            -0.069769,
+            0.069726,
+            0.997316,
+            -35.530217,
+            41.961685
+          ],
+          "ids": [
+            "arm_upper_R_limit"
+          ]
+        },
+        "set3": {
+          "matrix": [
+            0.981629,
+            -0.190792,
+            0.190779,
+            0.98138,
+            -68.145303,
+            91.86358
+          ],
+          "ids": [
+            "arm_upper_L_limit",
+            "arm_lower_L_limit",
+            "hand_L_limit"
+          ]
+        },
+        "set4": {
+          "matrix": [
+            0.999386,
+            0.034861,
+            -0.03493,
+            0.999146,
+            8.898385,
+            14.286887
+          ],
+          "ids": [
+            "arm_lower_R_limit",
+            "hand_R_limit"
+          ]
+        },
+        "set5": {
+          "matrix": [
+            1.19345,
+            0.297455,
+            -0.256467,
+            1.028268,
+            36.110992,
+            25.997777
+          ],
+          "ids": [
+            "tablet"
+          ]
+        },
+        "set6": {
+          "matrix": [
+            0.929392,
+            -0.356624,
+            0.285766,
+            0.670857,
+            -68.127051,
+            226.841154
+          ],
+          "ids": [
+            "white_R",
+            "lower_lash_R",
+            "upper_lash_R",
+            "lid_R"
+          ]
+        },
+        "set7": {
+          "matrix": [
+            0.929392,
+            -0.356624,
+            0.285766,
+            0.670857,
+            -66.268267,
+            226.127905
+          ],
+          "ids": [
+            "iris_R",
+            "light1_R",
+            "light2_R"
+          ]
+        },
+        "set8": {
+          "matrix": [
+            0.99896,
+            -0.008467,
+            -0.008467,
+            0.93104,
+            -45.07957,
+            66.297618
+          ],
+          "ids": [
+            "brow_R"
+          ]
+        },
+        "set9": {
+          "matrix": [
+            0.929392,
+            -0.356624,
+            0.285766,
+            0.670857,
+            -68.610654,
+            225.705858
+          ],
+          "ids": [
+            "white_L",
+            "lower_lash_L",
+            "upper_lash_L",
+            "lid_L"
+          ]
+        },
+        "set10": {
+          "matrix": [
+            0.929392,
+            -0.356624,
+            0.285766,
+            0.670857,
+            -66.751871,
+            224.992609
+          ],
+          "ids": [
+            "iris_L",
+            "light1_L",
+            "light2_L"
+          ]
+        },
+        "set11": {
+          "matrix": [
+            0.724474,
+            -0.652845,
+            0.687845,
+            0.663852,
+            -53.81202,
+            337.230225
+          ],
+          "ids": [
+            "brow_L"
+          ]
+        },
+        "set12": {
+          "matrix": [
+            0.52,
+            0.018,
+            -0.018,
+            0.52,
+            109,
+            321
+          ],
+          "ids": [
+            "thumb_R_limit"
+          ]
+        }
+      },
+      "switches": {
+        "eye_L": "open",
+        "eye_R": "open",
+        "mouth": "closed"
+      }
+    },
+    "night": {
+      "replace": {
+        "arm_upper_R": "arm_upper_R_night",
+        "arm_lower_R": "arm_lower_R_night",
+        "hand_R": "hand_R_night",
+        "arm_upper_L": "arm_upper_L_night",
+        "arm_lower_L": "arm_lower_L_night",
+        "hand_L": "hand_L_night"
+      },
+      "hide": [
+        "tablet",
+        "thumb_R"
+      ],
+      "transforms": {
+        "set0": {
+          "matrix": [
+            0.927184,
+            0.374607,
+            -0.374607,
+            0.927184,
+            135.024886,
+            -107.355675
+          ],
+          "ids": [
+            "ponytail",
+            "hair_back",
+            "ear_R",
+            "ear_L",
+            "face",
+            "cheeks",
+            "white_R",
+            "iris_R",
+            "light1_R",
+            "light2_R",
+            "lower_lash_R",
+            "upper_lash_R",
+            "lid_R",
+            "closed_happy_R",
+            "blink_R",
+            "brow_R",
+            "white_L",
+            "iris_L",
+            "light1_L",
+            "light2_L",
+            "lower_lash_L",
+            "upper_lash_L",
+            "lid_L",
+            "closed_happy_L",
+            "blink_L",
+            "brow_L",
+            "mouth_closed",
+            "mouth_A",
+            "mouth_I",
+            "mouth_U",
+            "mouth_E",
+            "mouth_O",
+            "mouth_worry",
+            "mouth_pout",
+            "side_hair_R",
+            "side_hair_L",
+            "glasses",
+            "bangs",
+            "fin"
+          ]
+        },
+        "set1": {
+          "matrix": [
+            0.996195,
+            0.087156,
+            -0.087156,
+            0.996195,
+            40.597604,
+            -29.837993
+          ],
+          "ids": [
+            "hood_back",
+            "neck",
+            "hoodie",
+            "hem_R",
+            "hem_L",
+            "hood",
+            "lanyard",
+            "card"
+          ]
+        },
+        "set2": {
+          "matrix": [
+            0.965926,
+            0.258819,
+            -0.258819,
+            0.965926,
+            103.662237,
+            -65.269134
+          ],
+          "ids": [
+            "arm_upper_R_night"
+          ]
+        },
+        "set3": {
+          "matrix": [
+            0.999391,
+            -0.034899,
+            0.034899,
+            0.999391,
+            -0.023582,
+            24.182963
+          ],
+          "ids": [
+            "arm_upper_L_night",
+            "arm_lower_L_night",
+            "hand_L_night"
+          ]
+        },
+        "set4": {
+          "matrix": [
+            0.945519,
+            0.325568,
+            -0.325568,
+            0.945519,
+            137.542268,
+            -73.668944
+          ],
+          "ids": [
+            "arm_lower_R_night",
+            "hand_R_night"
+          ]
+        }
+      },
+      "switches": {
+        "eye_L": "blink",
+        "eye_R": "blink",
+        "mouth": "closed"
+      }
+    }
+  },
+  "expressions": {
+    "neutral": {
+      "switches": {
+        "eye_R": "open",
+        "eye_L": "open",
+        "mouth": "closed"
+      },
+      "transforms": {}
+    },
+    "smile": {
+      "switches": {
+        "eye_R": "open",
+        "eye_L": "open",
+        "mouth": "closed"
+      },
+      "transforms": {}
+    },
+    "happy": {
+      "switches": {
+        "eye_R": "happy",
+        "eye_L": "happy",
+        "mouth": "closed"
+      },
+      "transforms": {
+        "set0": {
+          "matrix": [
+            0.990268,
+            0.139173,
+            -0.139173,
+            0.990268,
+            25.647602,
+            -44.777802
+          ],
+          "ids": [
+            "brow_R"
+          ]
+        },
+        "set1": {
+          "matrix": [
+            0.990268,
+            -0.139173,
+            0.139173,
+            0.990268,
+            -17.854233,
+            54.672574
+          ],
+          "ids": [
+            "brow_L"
+          ]
+        }
+      }
+    },
+    "worried": {
+      "switches": {
+        "eye_R": "open",
+        "eye_L": "open",
+        "mouth": "closed"
+      },
+      "transforms": {
+        "set0": {
+          "matrix": [
+            1,
+            0,
+            0,
+            0.95,
+            0,
+            9.45
+          ],
+          "ids": [
+            "white_R",
+            "iris_R",
+            "light1_R",
+            "light2_R",
+            "lower_lash_R",
+            "upper_lash_R",
+            "lid_R"
+          ]
+        },
+        "set1": {
+          "matrix": [
+            0.891007,
+            -0.45399,
+            0.45399,
+            0.891007,
+            -36.797643,
+            169.726786
+          ],
+          "ids": [
+            "brow_R"
+          ]
+        },
+        "set2": {
+          "matrix": [
+            1,
+            0,
+            0,
+            0.95,
+            0,
+            9.15
+          ],
+          "ids": [
+            "white_L",
+            "iris_L",
+            "light1_L",
+            "light2_L",
+            "lower_lash_L",
+            "upper_lash_L",
+            "lid_L"
+          ]
+        },
+        "set3": {
+          "matrix": [
+            0.891007,
+            0.45399,
+            -0.45399,
+            0.891007,
+            112.004035,
+            -155.530382
+          ],
+          "ids": [
+            "brow_L"
+          ]
+        }
+      }
+    },
+    "sleepy": {
+      "switches": {
+        "eye_R": "open",
+        "eye_L": "open",
+        "mouth": "closed"
+      },
+      "transforms": {
+        "set0": {
+          "matrix": [
+            1,
+            0,
+            0,
+            0.39,
+            0,
+            115.29
+          ],
+          "ids": [
+            "white_R",
+            "lower_lash_R",
+            "upper_lash_R",
+            "lid_R"
+          ]
+        },
+        "set1": {
+          "matrix": [
+            1,
+            0,
+            0,
+            0.39,
+            0,
+            115.68
+          ],
+          "ids": [
+            "iris_R",
+            "light1_R",
+            "light2_R"
+          ]
+        },
+        "set2": {
+          "matrix": [
+            0.990268,
+            -0.139173,
+            0.139173,
+            0.990268,
+            -19.166136,
+            51.911484
+          ],
+          "ids": [
+            "brow_R"
+          ]
+        },
+        "set3": {
+          "matrix": [
+            1,
+            0,
+            0,
+            0.39,
+            0,
+            111.63
+          ],
+          "ids": [
+            "white_L",
+            "lower_lash_L",
+            "upper_lash_L",
+            "lid_L"
+          ]
+        },
+        "set4": {
+          "matrix": [
+            1,
+            0,
+            0,
+            0.39,
+            0,
+            112.02
+          ],
+          "ids": [
+            "iris_L",
+            "light1_L",
+            "light2_L"
+          ]
+        },
+        "set5": {
+          "matrix": [
+            0.990268,
+            0.139173,
+            -0.139173,
+            0.990268,
+            25.289428,
+            -47.655675
+          ],
+          "ids": [
+            "brow_L"
+          ]
+        }
+      }
+    },
+    "surprised": {
+      "switches": {
+        "eye_R": "open",
+        "eye_L": "open",
+        "mouth": "closed"
+      },
+      "transforms": {
+        "set0": {
+          "matrix": [
+            1.07,
+            0,
+            0,
+            1.29,
+            -23.31,
+            -54.81
+          ],
+          "ids": [
+            "white_R",
+            "lower_lash_R",
+            "upper_lash_R",
+            "lid_R"
+          ]
+        },
+        "set1": {
+          "matrix": [
+            0.8667,
+            0,
+            0,
+            1.0449,
+            44.3889,
+            -9.2214
+          ],
+          "ids": [
+            "iris_R",
+            "light1_R",
+            "light2_R"
+          ]
+        },
+        "set2": {
+          "matrix": [
+            0.987688,
+            -0.156434,
+            0.156434,
+            0.987688,
+            -21.086166,
+            47.074854
+          ],
+          "ids": [
+            "brow_R"
+          ]
+        },
+        "set3": {
+          "matrix": [
+            1.07,
+            0,
+            0,
+            1.29,
+            -26.74,
+            -53.07
+          ],
+          "ids": [
+            "white_L",
+            "lower_lash_L",
+            "upper_lash_L",
+            "lid_L"
+          ]
+        },
+        "set4": {
+          "matrix": [
+            0.8667,
+            0,
+            0,
+            1.0449,
+            50.9206,
+            -8.952
+          ],
+          "ids": [
+            "iris_L",
+            "light1_L",
+            "light2_L"
+          ]
+        },
+        "set5": {
+          "matrix": [
+            0.987688,
+            0.156434,
+            -0.156434,
+            0.987688,
+            28.950396,
+            -64.849658
+          ],
+          "ids": [
+            "brow_L"
+          ]
+        }
+      }
+    },
+    "pout": {
+      "switches": {
+        "eye_R": "open",
+        "eye_L": "open",
+        "mouth": "closed"
+      },
+      "transforms": {
+        "set0": {
+          "matrix": [
+            1,
+            0,
+            0,
+            0.78,
+            0,
+            41.58
+          ],
+          "ids": [
+            "white_R",
+            "lower_lash_R",
+            "upper_lash_R",
+            "lid_R"
+          ]
+        },
+        "set1": {
+          "matrix": [
+            1,
+            0,
+            0,
+            0.78,
+            2,
+            41.58
+          ],
+          "ids": [
+            "iris_R",
+            "light1_R",
+            "light2_R"
+          ]
+        },
+        "set2": {
+          "matrix": [
+            0.927184,
+            0.374607,
+            -0.374607,
+            0.927184,
+            84.559438,
+            -110.020596
+          ],
+          "ids": [
+            "brow_R"
+          ]
+        },
+        "set3": {
+          "matrix": [
+            1,
+            0,
+            0,
+            0.78,
+            0,
+            40.26
+          ],
+          "ids": [
+            "white_L",
+            "lower_lash_L",
+            "upper_lash_L",
+            "lid_L"
+          ]
+        },
+        "set4": {
+          "matrix": [
+            1,
+            0,
+            0,
+            0.78,
+            2,
+            40.26
+          ],
+          "ids": [
+            "iris_L",
+            "light1_L",
+            "light2_L"
+          ]
+        },
+        "set5": {
+          "matrix": [
+            0.927184,
+            -0.374607,
+            0.374607,
+            0.927184,
+            -30.248254,
+            157.386221
+          ],
+          "ids": [
+            "brow_L"
+          ]
+        }
+      }
+    },
+    "blink": {
+      "switches": {
+        "eye_R": "blink",
+        "eye_L": "blink",
+        "mouth": "closed"
+      },
+      "transforms": {}
+    },
+    "read": {
+      "switches": {
+        "eye_R": "open",
+        "eye_L": "open",
+        "mouth": "closed"
+      },
+      "transforms": {
+        "set0": {
+          "matrix": [
+            1,
+            0,
+            0,
+            0.76,
+            0,
+            45.36
+          ],
+          "ids": [
+            "white_R",
+            "lower_lash_R",
+            "upper_lash_R",
+            "lid_R"
+          ]
+        },
+        "set1": {
+          "matrix": [
+            1,
+            0,
+            0,
+            0.76,
+            -3.6,
+            47.64
+          ],
+          "ids": [
+            "iris_R",
+            "light1_R",
+            "light2_R"
+          ]
+        },
+        "set2": {
+          "matrix": [
+            0.996195,
+            0.087156,
+            -0.087156,
+            0.996195,
+            15.29924,
+            -26.410209
+          ],
+          "ids": [
+            "brow_R"
+          ]
+        },
+        "set3": {
+          "matrix": [
+            1,
+            0,
+            0,
+            0.76,
+            0,
+            43.92
+          ],
+          "ids": [
+            "white_L",
+            "lower_lash_L",
+            "upper_lash_L",
+            "lid_L"
+          ]
+        },
+        "set4": {
+          "matrix": [
+            1,
+            0,
+            0,
+            0.76,
+            -3.6,
+            46.2
+          ],
+          "ids": [
+            "iris_L",
+            "light1_L",
+            "light2_L"
+          ]
+        },
+        "set5": {
+          "matrix": [
+            0.996195,
+            -0.087156,
+            0.087156,
+            0.996195,
+            -12.055515,
+            35.883316
+          ],
+          "ids": [
+            "brow_L"
+          ]
+        }
+      }
+    },
+    "night": {
+      "switches": {
+        "eye_R": "blink",
+        "eye_L": "blink",
+        "mouth": "closed"
+      },
+      "transforms": {}
+    }
+  },
+  "reference": {
+    "eyeLine": 183,
+    "crown": 80,
+    "chin": 240,
+    "sole": 1120,
+    "sourceOffset": [
+      120,
+      -160
+    ]
+  }
+}

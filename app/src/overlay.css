@@ -1,0 +1,90 @@
+* { box-sizing: border-box }
+:root {
+  color: #302b43;
+  font: 13px -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+  user-select: none;
+  --subtle: #716c80;
+}
+body { margin: 0; overflow: hidden }
+[hidden] { display: none }
+aside {
+  width: max-content;
+  max-width: calc(100% - 12px);
+  margin: 6px auto 0;
+  background: #fffafc;
+  border: 1.5px solid #d58bab;
+  border-radius: 20px;
+  padding: 13px 19px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  position: relative;
+  box-shadow: 0 4px 6px #42253921;
+}
+#line { display: block; white-space: nowrap; text-overflow: ellipsis; overflow: hidden }
+aside::after {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  left: calc(var(--tip, 50%) - 7px);
+  bottom: -8px;
+  background: #fffafc;
+  border: solid #d58bab;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+aside.below { margin-top: 17px }
+aside.below::after { top: -8px; bottom: auto; transform: rotate(225deg) }
+aside.fade { animation: fade .45s forwards }
+@keyframes fade { to { opacity: 0 } }
+main {
+  height: calc(100vh - 16px);
+  margin: 7px;
+  background: #fffcfd;
+  border-radius: 20px;
+  border: 1px solid #eadfe8;
+  box-shadow: 0 3px 7px #372a4824;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+header, footer { background: linear-gradient(110deg,#fff0f4,#f3f1ff); flex: none }
+header { padding: 17px 19px; display: flex; justify-content: space-between; align-items: center }
+h1 { font-size: 19px; letter-spacing: -.5px; margin: 0 0 5px }
+button { color: inherit; font: inherit; border: 0; background: transparent; cursor: pointer }
+#close { background: #fffcfd; border-radius: 50%; width: 28px; height: 28px; font-size: 20px }
+#close:hover, .row:hover { background: #f2edf9 }
+#status, footer, time, small, p { color: var(--subtle); font-size: 12px }
+footer { text-align: center; padding: 11px }
+article { flex: 1; overflow-y: auto; padding: 0 14px 10px; scrollbar-width: thin }
+h2 { font-size: 14px; margin: 17px 5px 6px; color: var(--accent); display: flex; gap: 6px; align-items: center }
+h2 span { padding: 1px 6px; font-size: 12px; border-radius: 8px; background: color-mix(in srgb, var(--accent) 11%, white) }
+#needs { --accent: #b1345c }
+#waiting { --accent: #96631d }
+#live { --accent: #6153ac }
+#finished { --accent: #227366 }
+.row { display: flex; align-items: center; text-align: left; width: 100%; border-radius: 9px; padding: 7px 6px; gap: 8px }
+.row div { flex: 1; min-width: 0 }
+strong, small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+strong { font-size: 14px; font-weight: 550 }
+small { margin-top: 3px }
+p { margin: 8px 6px }
+
+#speech { padding: 10px 19px 0; border-top: 1px solid #eadfe8; color: var(--subtle) }
+#name-form, #speech div { display: flex; gap: 7px; align-items: center; margin-bottom: 8px }
+#speech div { justify-content: space-between }
+#user-name { min-width: 0; flex: 1 }
+#speech button { padding: 5px 8px; color: #664374; background: #f2edf9; border-radius: 7px }
+#speech button:hover { background: #e8dff4 }
+#notice { color: #a63254; margin: 8px 0 }
+#settings {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 19px; border-top: 1px solid #eadfe8; color: var(--subtle);
+}
+label { display: flex; align-items: center; gap: 7px }
+select, #user-name {
+  color: #48375a; font: inherit; background: white; border: 1px solid #dfd5e2;
+  padding: 4px; border-radius: 7px;
+}
+#settings input { margin: 0; accent-color: #935080 }

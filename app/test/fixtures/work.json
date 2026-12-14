@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "result": {
+    "botName": "그림팀",
+    "items": [
+      {"id": "worker1", "dispatchId": "ctx_0", "title": "레이아웃 확인", "agent": "codex", "state": "working", "startedAt": 1700000000000, "source": {"source": "app", "title": "그림"}, "workspace": null, "server": null, "pr": null},
+      {"id": "worker2", "dispatchId": "ctx_6", "title": "눈송이 그리기", "agent": "claude", "state": "working", "startedAt": 1699999800000, "source": {"source": "app", "title": "그림"}, "workspace": null, "server": null, "pr": null},
+      {"id": "worker3", "dispatchId": "ctx_1", "title": "표지 제작", "agent": "codex", "state": "completed", "startedAt": 1699999100000, "source": {"source": "app", "title": "그림"}, "workspace": null, "server": null, "pr": null}
+    ],
+    "workspaces": []
+  }
+}

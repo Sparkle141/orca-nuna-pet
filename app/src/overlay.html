@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+  <title>오르카 누나 · 작업 보고</title>
+  <link rel="stylesheet" href="overlay.css">
+  <script defer src="overlay.js"></script>
+</head>
+<body>
+  <aside hidden><span id="line"></span></aside>
+  <main hidden>
+    <header>
+      <div><h1>누나의 작업 보고</h1><span id="status"></span></div>
+      <button id="close" aria-label="닫기">×</button>
+    </header>
+    <article></article>
+    <div id="speech">
+      <form id="name-form">
+        <label for="user-name">이름</label>
+        <input id="user-name" type="text" placeholder="어떻게 불러 드릴까요?" autocomplete="off" spellcheck="false">
+        <button type="submit">저장</button>
+        <button id="skip" type="button" hidden>건너뛰기</button>
+      </form>
+      <div>
+        <label>말풍선 언어 <select id="language">
+          <option value="ko">한국어</option>
+          <option value="en">English</option>
+        </select></label>
+        <button id="open-lines">문구 파일 열기</button>
+      </div>
+      <p id="notice" role="status" hidden></p>
+    </div>
+    <div id="settings">
+      <span>오르카 누나 · v3</span>
+      <label><input id="glasses" type="checkbox">안경</label>
+    </div>
+    <footer aria-live="polite"></footer>
+  </main>
+</body>
+</html>

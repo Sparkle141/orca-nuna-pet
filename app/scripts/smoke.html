@@ -1,0 +1,94 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline'; img-src 'self' data: blob:">
+<script src="../out/vendor/pixi.min.js"></script>
+<script src="../src/motion.js"></script>
+<script src="../src/pose.js"></script>
+<script src="../src/pose-v3.js"></script>
+<script src="../src/parts.js"></script>
+<script>
+let scene, motion
+
+function frame(state, time) {
+  motion.mood(state, time)
+  if (motion.state !== state) throw Error('Unknown state ' + state)
+  motion.update(time + 0.6)
+  scene.render()
+  const gl = scene.renderer.gl
+  const { width, height } = scene.screen
+  const pixels = new Uint8Array(width * height * 4)
+  gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, pixels)
+  let opaque = 0
+  for (let i = 3; i < pixels.length; i += 4) if (pixels[i]) opaque++
+  // Require a painted torso, transparent corner and a healthy WebGL context.
+  const torso = (Math.round(height * 0.68) * width + Math.round(width / 2)) * 4
+  if (!pixels[torso + 3] || pixels[3] || gl.isContextLost() || gl.getError()) {
+    throw Error('Invalid silhouette in ' + state)
+  }
+  return opaque
+}
+
+async function loadParts({ renderer, width, height }) {
+  scene = new PIXI.Application({ width, height, backgroundAlpha: 0, autoStart: false })
+  scene.renderer.plugins.interaction.useSystemTicker = false
+  const backend = await partsBackend()
+  if (backend.name !== renderer || renderer !== 'parts-v3' || backend.root.children.length !== 96) throw Error('Expected 96 v3 layers')
+  backend.layout(width, height)
+  scene.stage.addChild(backend.root)
+  motion = new Motion(backend)
+  const painted = frame('idle', 0)
+  if (backend.root.children.filter(sprite => sprite.visible).length !== 49 ||
+      !backend.head(width / 2, height * backend.eyeLine) || backend.head(width / 2, height / 2)) {
+    throw Error('Invalid v3 idle layers or head region')
+  }
+  backend.glasses(true)
+  frame('idle', 0.1)
+  if (backend.root.children.filter(sprite => sprite.visible).length !== 50) throw Error('Invalid glasses toggle')
+  backend.glasses(false)
+  return painted
+}
+
+async function checkDrop() {
+  const rig = await (await fetch('../out/vendor/parts-v3.json')).json()
+  const sprites = motion.backend.root.children
+  const byId = Object.fromEntries(layers(rig).draw.map(({ id }, i) => [id, sprites[i]]))
+  const { tablet, hand_R_limit: hand } = byId
+  function draw(time) {
+    motion.update(time)
+    scene.render()
+  }
+  const snapshot = () => sprites.flatMap(s => s.visible && s.alpha > 0 ?
+    [s.alpha, ...s.worldTransform.toArray()] : [])
+  let time = 10
+  function transition(state) {
+    const last = snapshot()
+    motion.mood(state, time)
+    draw(time)
+    const first = snapshot()
+    if (last.length !== first.length || first.some((v, i) => Math.abs(v - last[i]) > 0.001)) {
+      throw Error('Jump on entering ' + state)
+    }
+  }
+  for (const state of rig.toggles.pose.filter(key => key !== 'limit')) {
+    motion.mood(state, time)
+    draw(time += 2)
+    transition('limit')
+    draw(time + 0.42)
+    const falling = tablet.getBounds().y
+    if (!hand.visible || hand.texture !== byId.hand_R_night.texture || byId.thumb_R_limit.visible ||
+        !tablet.visible || falling <= hand.getBounds().bottom) throw Error('Failed to release from ' + state)
+    draw(time + 0.8)
+    const { x, y, right, bottom, width, height } = tablet.getBounds()
+    draw(time += 3)
+    if (y <= falling || width < height || x < 0 || right >= scene.screen.width ||
+        bottom >= scene.screen.height || y < scene.screen.height * 0.9 ||
+        Math.abs(y - tablet.getBounds().y) > 0.001) throw Error('Invalid landing from ' + state)
+    transition(state)
+    draw(time += 1)
+    const shown = [tablet, byId.tablet_waiting, byId.tablet_working].filter(s => s.visible)
+    if (shown.length !== (state === 'night' ? 0 : 1) || shown.some(s => s.alpha !== 1)) {
+      throw Error('Failed to return to ' + state)
+    }
+  }
+}
+</script>

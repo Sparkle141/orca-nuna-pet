@@ -1,0 +1,119 @@
+{
+  "ok": true,
+  "result": {
+    "botId": "bot_a",
+    "botName": "그림팀",
+    "counts": {
+      "in_progress": 1,
+      "waiting": 1,
+      "done": 8
+    },
+    "items": [
+      {
+        "number": 21,
+        "status": "in_progress",
+        "title": "겨울 엽서 만들기",
+        "lastActivityAt": 1700000000000,
+        "createdAt": 1699998800000,
+        "closedAt": null,
+        "version": 1,
+        "links": [
+          {
+            "kind": "dispatch",
+            "state": "working",
+            "agent": "codex",
+            "ref": "ctx_0",
+            "latest": null,
+            "title": "레이아웃 확인",
+            "startedAt": 1700000000000,
+            "settledAt": null,
+            "reason": null,
+            "report": null,
+            "host": null,
+            "pr": null
+          },
+          {
+            "kind": "dispatch",
+            "state": "completed",
+            "agent": "codex",
+            "ref": "ctx_1",
+            "latest": null,
+            "title": "표지 제작",
+            "startedAt": 1699999100000,
+            "settledAt": 1699999340000,
+            "reason": null,
+            "report": null,
+            "host": null,
+            "pr": null
+          },
+          {
+            "kind": "dispatch",
+            "state": "completed",
+            "agent": "claude",
+            "ref": "ctx_2",
+            "latest": null,
+            "title": "그림 정리",
+            "startedAt": 1699998200000,
+            "settledAt": 1699998440000,
+            "reason": null,
+            "report": null,
+            "host": null,
+            "pr": null
+          },
+          {
+            "kind": "dispatch",
+            "state": "completed",
+            "agent": "codex",
+            "ref": "ctx_3",
+            "latest": null,
+            "title": "시안 검토",
+            "startedAt": 1699997300000,
+            "settledAt": 1699997540000,
+            "reason": null,
+            "report": null,
+            "host": null,
+            "pr": null
+          },
+          {
+            "kind": "dispatch",
+            "state": "completed",
+            "agent": "claude",
+            "ref": "ctx_4",
+            "latest": null,
+            "title": "글꼴 확인",
+            "startedAt": 1699996400000,
+            "settledAt": 1699996640000,
+            "reason": null,
+            "report": null,
+            "host": null,
+            "pr": null
+          },
+          {
+            "kind": "dispatch",
+            "state": "completed",
+            "agent": "codex",
+            "ref": "ctx_5",
+            "latest": null,
+            "title": "색상 조정",
+            "startedAt": 1699995500000,
+            "settledAt": 1699995740000,
+            "reason": null,
+            "report": null,
+            "host": null,
+            "pr": null
+          }
+        ]
+      },
+      {
+        "number": 22,
+        "status": "waiting",
+        "title": "배경 색상 샘플 받기",
+        "lastActivityAt": 1699998800000,
+        "createdAt": 1699998800000,
+        "closedAt": null,
+        "version": 1,
+        "links": []
+      }
+    ]
+  }
+}

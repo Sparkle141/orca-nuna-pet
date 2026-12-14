@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "result": {
+    "bots": [{"id": "bot_a", "name": "그림팀", "agent": "codex", "paused": false, "linked": [], "chats": {}}],
+    "unreachable": []
+  }
+}
