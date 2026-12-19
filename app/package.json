@@ -1,7 +1,7 @@
 {
   "name": "orca-nuna-pet",
   "productName": "Orca Nuna",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Orca Nuna animated desktop pet",
   "author": "Orca Nuna",
   "license": "MIT",
@@ -33,6 +33,10 @@
       "out/vendor/parts-v3.json",
       "out/vendor/pixi.min.js",
       "out/vendor/pixi.js-LICENSE.txt"
+    ],
+    "extraResources": [
+      { "from": "../LICENSE", "to": "LICENSE" },
+      { "from": "../THIRD_PARTY_NOTICES.txt", "to": "THIRD_PARTY_NOTICES.txt" }
     ],
     "mac": {
       "category": "public.app-category.entertainment",

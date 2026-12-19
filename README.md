@@ -24,7 +24,7 @@ Nuna lives on your macOS or Windows desktop. She checks Orca through its local C
 #### macOS
 
 1. **Apple 메뉴 > 이 Mac에 관하여**에서 칩 또는 프로세서 종류를 확인하세요.
-2. [Releases 페이지](https://github.com/Sparkle141/orca-nuna-pet/releases)에서 Apple Silicon용 `OrcaNuna-0.1.0-mac-arm64.dmg` 또는 Intel용 `OrcaNuna-0.1.0-mac-x64.dmg`를 다운로드하세요.
+2. [Releases 페이지](https://github.com/Sparkle141/orca-nuna-pet/releases)에서 Apple Silicon용 `OrcaNuna-0.1.1-mac-arm64.dmg` 또는 Intel용 `OrcaNuna-0.1.1-mac-x64.dmg`를 다운로드하세요.
 3. 다운로드한 DMG 파일을 더블 클릭하세요.
 4. **Orca Nuna.app**을 **응용 프로그램** 폴더에 복사하세요.
 5. **응용 프로그램** 폴더에서 **Orca Nuna**를 실행하세요.
@@ -36,14 +36,14 @@ Nuna lives on your macOS or Windows desktop. She checks Orca through its local C
 
 #### Windows x64
 
-1. [Releases 페이지](https://github.com/Sparkle141/orca-nuna-pet/releases)에서 `OrcaNuna-0.1.0-win-x64-setup.exe`를 다운로드하세요.
+1. [Releases 페이지](https://github.com/Sparkle141/orca-nuna-pet/releases)에서 `OrcaNuna-0.1.1-win-x64-setup.exe`를 다운로드하세요.
 2. 설치 파일을 실행하세요.
 3. [SmartScreen](https://learn.microsoft.com/ko-kr/windows/apps/package-and-deploy/publish-first-app) 경고가 뜨면 서명되지 않은 이 파일의 출처를 확인하세요.
 4. 파일을 신뢰할 수 있을 때만 **추가 정보 > 실행**을 선택하세요.
 
 **무설치 ZIP**
 
-1. [Releases 페이지](https://github.com/Sparkle141/orca-nuna-pet/releases)에서 `OrcaNuna-0.1.0-win-x64.zip`을 다운로드하세요.
+1. [Releases 페이지](https://github.com/Sparkle141/orca-nuna-pet/releases)에서 `OrcaNuna-0.1.1-win-x64.zip`을 다운로드하세요.
 2. 원하는 폴더에 ZIP 파일 전체의 압축을 해제하세요.
 3. 압축을 푼 폴더에서 `Orca Nuna.exe`를 실행하세요.
 4. SmartScreen 경고가 뜨면 위의 Windows 설치 단계 3~4를 참고하세요.
@@ -117,7 +117,7 @@ Nuna lives on your macOS or Windows desktop. She checks Orca through its local C
 #### macOS
 
 1. Check the chip or processor under **Apple menu > About This Mac**.
-2. Download `OrcaNuna-0.1.0-mac-arm64.dmg` for Apple silicon or `OrcaNuna-0.1.0-mac-x64.dmg` for Intel from [Releases](https://github.com/Sparkle141/orca-nuna-pet/releases).
+2. Download `OrcaNuna-0.1.1-mac-arm64.dmg` for Apple silicon or `OrcaNuna-0.1.1-mac-x64.dmg` for Intel from [Releases](https://github.com/Sparkle141/orca-nuna-pet/releases).
 3. Double-click the downloaded DMG.
 4. Copy **Orca Nuna.app** to **Applications**.
 5. Open **Orca Nuna** from **Applications**.
@@ -129,14 +129,14 @@ Nuna lives on your macOS or Windows desktop. She checks Orca through its local C
 
 #### Windows x64 installer
 
-1. Download `OrcaNuna-0.1.0-win-x64-setup.exe` from [Releases](https://github.com/Sparkle141/orca-nuna-pet/releases).
+1. Download `OrcaNuna-0.1.1-win-x64-setup.exe` from [Releases](https://github.com/Sparkle141/orca-nuna-pet/releases).
 2. Run the installer.
 3. If [SmartScreen](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/publish-first-app) warns you, verify the source of this unsigned file.
 4. Select **More info > Run anyway** only if you trust the file.
 
 **Portable ZIP**
 
-1. Download `OrcaNuna-0.1.0-win-x64.zip` from [Releases](https://github.com/Sparkle141/orca-nuna-pet/releases).
+1. Download `OrcaNuna-0.1.1-win-x64.zip` from [Releases](https://github.com/Sparkle141/orca-nuna-pet/releases).
 2. Extract the entire ZIP to a folder of your choice.
 3. Run `Orca Nuna.exe` from the extracted folder.
 4. If SmartScreen warns you, follow steps 3–4 above.
